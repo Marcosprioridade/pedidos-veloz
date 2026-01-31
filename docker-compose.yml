@@ -1,0 +1,49 @@
+version: '3.9'
+
+services:
+  pedidos:
+    build: ./pedidos
+    ports:
+      - "5000:5000"
+
+  pagamentos:
+    build: ./pagamentos
+    ports:
+      - "5001:5001"
+
+  estoque:
+    build: ./estoque
+    ports:
+      - "5002:5002"
+
+  api-gateway:
+    image: nginx:alpine
+    volumes:
+      - ./api-gateway/nginx.conf:/etc/nginx/nginx.conf
+    ports:
+      - "8080:80"
+    depends_on:
+      - pedidos
+      - pagamentos
+      - estoque     
+
+
+
+  db:
+    image: postgres:14
+    environment:
+      POSTGRES_USER: veloz
+      POSTGRES_PASSWORD: veloz123
+      POSTGRES_DB: pedidos
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  db_data:
+
+
+  
+
+  
